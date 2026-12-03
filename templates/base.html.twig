@@ -2,7 +2,7 @@
 <html lang="fr">
     <head>
         <meta charset="UTF-8">
-        <title>{% block title %} - GestMat{% endblock %}</title>
+        <title>{% block title %}{% endblock %} - GestMat</title>
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/slate/bootstrap.min.css">
         {% block stylesheets %}
         {% endblock %}
@@ -19,7 +19,7 @@
                <div class="collapse navbar-collapse" id="navbarMain">
                     <ul class="navbar-nav me-auto">
                         <li class="nav-item">
-                            <a class="nav-link active" href="#">Matériel</a>
+                            <a class="nav-link" href="{{ path('app_materiel_index') }}">Matériel</a>
                         </li>
                     </ul>
                 </div>

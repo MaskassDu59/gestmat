@@ -16,20 +16,20 @@ class MaterielRepository extends ServiceEntityRepository
         parent::__construct($registry, Materiel::class);
     }
 
-//    /**
-//     * @return Materiel[] Returns an array of Materiel objects
-//     */
-//    public function findByExampleField($value): array
-//    {
-//        return $this->createQueryBuilder('m')
-//            ->andWhere('m.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->orderBy('m.id', 'ASC')
-//            ->setMaxResults(10)
-//            ->getQuery()
-//            ->getResult()
-//        ;
-//    }
+    public function findAvecCategorie(?string $q = null): array
+    {
+        $qb = $this->createQueryBuilder('m')
+            ->addSelect('c')
+            ->innerJoin('m.categorie', 'c')
+            ->orderBy('m.nom', 'ASC');
+
+        if ($q !== null && $q !== '') {
+            $qb->andWhere('m.nom LIKE :q')
+            ->setParameter('q', '%' . addcslashes($q, '%_\\') . '%');
+        }
+
+        return $qb->getQuery()->getResult();
+    }
 
 //    public function findOneBySomeField($value): ?Materiel
 //    {
