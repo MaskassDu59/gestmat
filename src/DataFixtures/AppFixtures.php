@@ -5,6 +5,7 @@ namespace App\DataFixtures;
 use App\Entity\Categorie;
 use App\Entity\Materiel;
 use App\Entity\User;
+use App\Entity\Pret;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
@@ -24,15 +25,16 @@ class AppFixtures extends Fixture
             ['eleve2@gestmat.fr',  []],
         ];
 
+        $users = [];
         foreach ($comptes as [$email, $roles]) {
             $user = new User();
             $user->setEmail($email);
             $user->setRoles($roles);
             $user->setPassword($this->hasher->hashPassword($user, 'motdepasse'));
             $manager->persist($user);
+            $users[$email] = $user;
         }
 
-        // 4 catégories
         $categories = [];
         foreach (['Informatique', 'Audiovisuel', 'Sport', 'Laboratoire'] as $nom) {
             $categorie = new Categorie();
@@ -41,7 +43,6 @@ class AppFixtures extends Fixture
             $categories[] = $categorie;
         }
 
-        // 12 matériels : nom, description (ou null), date d'achat (ou null)
         $materiels = [
             ['Ordinateur portable', 'PC portable 15 pouces', '2023-09-01'],
             ['Souris sans fil', null, null],
@@ -57,15 +58,34 @@ class AppFixtures extends Fixture
             ['Enceinte Bluetooth', null, '2023-12-12'],
         ];
 
+        $listeMateriels = [];
+
         foreach ($materiels as $i => [$nom, $description, $dateAchat]) {
             $materiel = new Materiel();
             $materiel->setNom($nom);
             $materiel->setReference(sprintf('MAT-%04d', $i + 1));
             $materiel->setDescription($description);
             $materiel->setDateAchat($dateAchat ? new \DateTimeImmutable($dateAchat) : null);
-            // Répartition en rotation : toutes les catégories sont utilisées
             $materiel->setCategorie($categories[$i % count($categories)]);
             $manager->persist($materiel);
+
+            $listeMateriels[$i] = $materiel;
+        }
+
+        $prets = [
+            [1, '-20 days', '-10 days', '-12 days'],
+            [2, '-2 days',  '+5 days',  null],
+            [3, '-15 days', '-5 days',  null],
+        ];
+
+        foreach ($prets as [$num, $debut, $prevue, $retour]) {
+            $pret = new Pret();
+            $pret->setMateriel($listeMateriels[$num]);
+            $pret->setEmprunteur($users['eleve@gestmat.fr']);
+            $pret->setDateDebut(new \DateTimeImmutable($debut));
+            $pret->setDateRetourPrevue(new \DateTimeImmutable($prevue));
+            $pret->setDateRetour($retour ? new \DateTimeImmutable($retour) : null);
+            $manager->persist($pret);
         }
 
         $manager->flush();
