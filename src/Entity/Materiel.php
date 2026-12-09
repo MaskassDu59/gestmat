@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\MaterielRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -36,6 +38,17 @@ class Materiel
     #[ORM\JoinColumn(nullable: false)]
     #[Assert\NotBlank]
     private ?Categorie $categorie = null;
+
+    /**
+     * @var Collection<int, Pret>
+     */
+    #[ORM\OneToMany(targetEntity: Pret::class, mappedBy: 'materiel')]
+    private Collection $prets;
+
+    public function __construct()
+    {
+        $this->prets = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -100,5 +113,45 @@ class Materiel
         $this->categorie = $categorie;
 
         return $this;
+    }
+
+    /**
+     * @return Collection<int, Pret>
+     */
+    public function getprets(): Collection
+    {
+        return $this->prets;
+    }
+
+    public function addprets(Pret $prets): static
+    {
+        if (!$this->prets->contains($prets)) {
+            $this->prets->add($prets);
+            $prets->setMateriel($this);
+        }
+
+        return $this;
+    }
+
+    public function removeprets(Pret $prets): static
+    {
+        if ($this->prets->removeElement($prets)) {
+            // set the owning side to null (unless already changed)
+            if ($prets->getMateriel() === $this) {
+                $prets->setMateriel(null);
+            }
+        }
+
+        return $this;
+    }
+
+    public function estDisponible(): bool
+    {
+        foreach ($this->prets as $pret) {
+            if ($pret->getDateRetour() === null) {
+                return false;
+            }
+        }
+        return true;
     }
 }
