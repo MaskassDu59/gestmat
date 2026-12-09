@@ -14,11 +14,6 @@ security:
     role_hierarchy:
         ROLE_ADMIN: ROLE_GESTIONNAIRE
         ROLE_GESTIONNAIRE: ROLE_USER
-    
-    access_control:
-        - { path: ^/login, roles: PUBLIC_ACCESS }
-        - { path: ^/categorie, roles: ROLE_ADMIN }
-        - { path: ^/, roles: ROLE_USER }
 
     firewalls:
         dev:
@@ -45,8 +40,9 @@ security:
 
     # Note: Only the *first* matching rule is applied
     access_control:
-        # - { path: ^/admin, roles: ROLE_ADMIN }
-        # - { path: ^/profile, roles: ROLE_USER }
+        - { path: ^/login, roles: PUBLIC_ACCESS }
+        - { path: ^/categorie, roles: ROLE_ADMIN }
+        - { path: ^/, roles: ROLE_USER }
 
 when@test:
     security:
