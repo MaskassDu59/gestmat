@@ -5,6 +5,7 @@ namespace App\Entity;
 use App\Repository\MaterielRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: MaterielRepository::class)]
 class Materiel
@@ -15,19 +16,25 @@ class Materiel
     private ?int $id = null;
 
     #[ORM\Column(length: 100)]
+    #[Assert\NotBlank]
+    #[Assert\Length(max: 100)]
     private ?string $nom = null;
 
     #[ORM\Column(length: 8, unique: true)]
+    #[Assert\NotBlank]
+    #[Assert\Regex(pattern: '/^MAT-\d{4}$')]
     private ?string $reference = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $description = null;
 
     #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
+    #[Assert\LessThanOrEqual('today')]
     private ?\DateTimeImmutable $dateAchat = null;
 
     #[ORM\ManyToOne(inversedBy: 'materiels')]
     #[ORM\JoinColumn(nullable: false)]
+    #[Assert\NotBlank]
     private ?Categorie $categorie = null;
 
     public function getId(): ?int
