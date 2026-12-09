@@ -26,6 +26,11 @@
             </div>
         </nav>
         <main class="container" style="padding-top: 80px;">
+            {% for type, message in app.flashes %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ type }}">{{ message }}</div>
+                {% endfor %}
+            {% endfor %}
             {% block body %}{% endblock %}
         </main>
         <footer>

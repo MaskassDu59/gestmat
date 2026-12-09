@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouveau Matériel{% endblock %}
+
+{% block body %}
+    {{ include('materiel/_form.html.twig') }}
+
+    <br>
+    <a href="{{ path('app_materiel_index') }}">Retour</a>
+{% endblock %}

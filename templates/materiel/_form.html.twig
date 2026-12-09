@@ -1,0 +1,13 @@
+{{ form_start(form) }}
+    {{ form_row(form.nom) }}
+    <br>
+    {{ form_row(form.reference) }}
+    <br>
+    {{ form_row(form.dateAchat) }}
+    <br>
+    {{ form_row(form.categorie) }}
+    <br>
+    <button class="btn btn-primary">
+        {{ button_label|default('Enregistrer') }}
+    </button>
+{{ form_end(form) }}

@@ -21,5 +21,11 @@
         <dd class="col-sm-9">{{ materiel.description|trim ?: 'Aucune description.' }}</dd>
     </dl>
 
+    <form method="post" action="{{ path('app_materiel_delete', {id: materiel.id}) }}"
+      onsubmit="return confirm('Supprimer ce matériel ?')">
+        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ materiel.id) }}">
+        <button class="btn btn-danger">Supprimer</button>
+    </form>
+
     <a href="{{ path('app_materiel_index') }}">Retour au catalogue</a>
 {% endblock %}
