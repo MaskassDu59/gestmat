@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Prêter {{ materiel.nom }}{% endblock %}
+
+{% block body %}
+    <h1>Prêter : {{ materiel.nom }}</h1>
+
+    {{ include('materiel/_form.html.twig', {button_label: 'Enregistrer le prêt'}) }}
+
+    <a href="{{ path('app_materiel_show', {id: materiel.id}) }}">Retour au détail</a>
+{% endblock %}

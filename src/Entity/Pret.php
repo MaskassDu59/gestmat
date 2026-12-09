@@ -95,4 +95,12 @@ class Pret
 
         return $this;
     }
+
+    public function getEtat(): string
+{
+    if ($this->dateRetour !== null) {
+        return 'Rendu';
+    }
+    return $this->dateRetourPrevue < new \DateTimeImmutable('today') ? 'En retard' : 'En cours';
+}
 }

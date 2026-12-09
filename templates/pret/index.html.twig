@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes prêts{% endblock %}
+
+{% block body %}
+    <h1>Mes prêts</h1>
+
+    {% if prets is empty %}
+        <p>Vous n'avez aucun prêt.</p>
+    {% else %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Matériel</th>
+                    <th>Début</th>
+                    <th>Retour prévu</th>
+                    <th>Retour effectif</th>
+                    <th>État</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pret in prets %}
+                    <tr>
+                        <td>{{ pret.materiel.nom }}</td>
+                        <td>{{ pret.dateDebut|date('d/m/Y') }}</td>
+                        <td>{{ pret.dateRetourPrevue|date('d/m/Y') }}</td>
+                        <td>{{ pret.dateRetour ? pret.dateRetour|date('d/m/Y') : '-' }}</td>
+                        <td>
+                            {% if pret.etat == 'Rendu' %}
+                                <span class="badge bg-success">Rendu</span>
+                            {% elseif pret.etat == 'En retard' %}
+                                <span class="badge bg-danger">En retard</span>
+                            {% else %}
+                                <span class="badge bg-primary">En cours</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock %}

@@ -21,6 +21,31 @@
         <dd class="col-sm-9">{{ materiel.description|trim ?: 'Aucune description.' }}</dd>
     </dl>
 
+    {% if is_granted('ROLE_GESTIONNAIRE') %}
+        <h2>Historique des prêts</h2>
+        <table class="table">
+            {% for pret in materiel.prets %}
+                <tr>
+                    <td>{{ pret.emprunteur.email }}</td>
+                    <td>{{ pret.dateDebut|date('d/m/Y') }}</td>
+                    <td>{{ pret.dateRetourPrevue|date('d/m/Y') }}</td>
+                    <td>{{ pret.dateRetour ? pret.dateRetour|date('d/m/Y') : 'En cours' }}</td>
+                    <td>
+                        {% if pret.dateRetour is null %}
+                            <form method="post" action="{{ path('app_pret_retour', {id: pret.id}) }}">
+                                <input type="hidden" name="_token" value="{{ csrf_token('retour' ~ pret.id) }}">
+                                <button class="btn btn-sm btn-primary">Enregistrer le retour</button>
+                            </form>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+        </table>
+        {% if materiel.estDisponible %}
+            <a href="{{ path('app_pret_new', {id: materiel.id}) }}" class="btn btn-success">Prêter</a>
+        {% endif %}
+    {% endif %}
+
     <form method="post" action="{{ path('app_materiel_delete', {id: materiel.id}) }}"
       onsubmit="return confirm('Supprimer ce matériel ?')">
         <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ materiel.id) }}">
