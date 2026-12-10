@@ -4,6 +4,10 @@
 
 {% block body %}
     <h1>Prêt de matériel</h1>
-    <p class="lead">{{ total }} matériel{{ total > 1 ? 's' : '' }} disponible{{ total > 1 ? 's' : '' }} au catalogue.</p>
+    <p class="lead">
+        {{ totalMateriels }} matériel{{ totalMateriels > 1 ? 's' : '' }} disponible{{ totalMateriels > 1 ? 's' : '' }} au catalogue.
+        <br>
+        {{ totalPrets }} prêts en cours.
+    </p>
     <a class="btn btn-primary" href="{{ path('app_materiel_index') }}">Voir le catalogue</a>
 {% endblock %}
