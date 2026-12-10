@@ -5,16 +5,20 @@
 {% block body %}
     <h1>Index des catégories</h1>
 
-    <table class="table">
+    <table class="table table-striped table-hover">
         <thead>
             <tr>
+                <th>ID</th>
                 <th>Nom</th>
+                <th>Nombre de matériaux</th>
             </tr>
         </thead>
         <tbody>
         {% for categorie in categories %}
             <tr>
-                <td><a href="{{ path('app_categorie_show', {'id': categorie.id}) }}">Montrer</a>{{ categorie.nom }}</td>
+                <td>{{ categorie.id }}</td>
+                <td><a href="{{ path('app_categorie_show', {'id': categorie.id}) }}">{{ categorie.nom }}</a></td>
+                <td>{{ categorie.materiels | length }}</td>
             </tr>
         {% else %}
             <tr>
@@ -24,5 +28,5 @@
         </tbody>
     </table>
 
-    <a href="{{ path('app_categorie_new') }}">Ajouter une catégorie</a>
+    <a href="{{ path('app_categorie_new') }}" class="btn btn-success">Ajouter une catégorie</a>
 {% endblock %}

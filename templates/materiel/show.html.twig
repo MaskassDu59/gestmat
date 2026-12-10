@@ -46,11 +46,13 @@
         {% endif %}
     {% endif %}
 
-    <form method="post" action="{{ path('app_materiel_delete', {id: materiel.id}) }}"
-      onsubmit="return confirm('Supprimer ce matériel ?')">
-        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ materiel.id) }}">
-        <button class="btn btn-danger">Supprimer</button>
-    </form>
+    {% if is_granted('ROLE_ADMIN') %}
+        <form method="post" action="{{ path('app_materiel_delete', {id: materiel.id}) }}"
+            onsubmit="return confirm('Supprimer ce matériel ?')">
+            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ materiel.id) }}">
+            <button class="btn btn-danger">Supprimer</button>
+        </form>
+    {% endif %}
 
     <a href="{{ path('app_materiel_index') }}">Retour au catalogue</a>
 {% endblock %}
